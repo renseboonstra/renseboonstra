@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rense Boonstra profiel</title>
+<meta name="claude:search" content="Persoonlijke profielpagina van een sales- en accountmanager voor een testmanagementtool met twintig jaar achtergrond als testconsultant, in het Nederlands. Je speelt met een terminal die het profiel als testrun uitvoert, filtert een interactieve loopbaantijdlijn per sector en zoekt verstopte bugs op de pagina. Donkerblauwe tech-vormgeving met groene en oranje accenten. Ook wel een online cv, portfolio of visitekaartje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#212b46;--deep:#171f35;--card:#283456;--line:#34416a;--ink:#fafafa;--mute:#b9c1d6;--em:#66e09f;--em2:#3aac6f;--or:#ffa501;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(36px,5.6vw,52px)}
+h2{font-size:clamp(28px,3.8vw,40px);margin-bottom:14px}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--em)}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.deep{background:var(--deep)}
+.lead{font-size:clamp(17px,1.8vw,19px);color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:transparent;font-size:16px}
+.btn.p{background:var(--em);border-color:var(--em);color:var(--bg)}
+.btn:hover{border-color:var(--em)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(23,31,53,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+nav b{font-size:18px;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav b i{width:10px;height:10px;border-radius:50%;background:var(--em);box-shadow:0 0 0 4px rgba(102,224,159,.2)}
+.links{display:flex;gap:2px;overflow-x:auto}
+.links a{flex:none;color:var(--mute);text-decoration:none;padding:10px 11px;border-radius:8px;font-size:15px}
+.links a:hover{color:var(--ink);background:var(--card)}
+#hunt{font:600 13px var(--mono);color:var(--or);border:1px solid var(--or);border-radius:999px;padding:6px 12px;background:none;min-height:36px}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;font:600 14px var(--mono);color:var(--em);margin-bottom:18px}
+.tag span{color:var(--or)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.term{background:#0f1526;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#1a2340;border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--mute)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#3b4770}
+.bar i:first-child{background:var(--or)}.bar i:nth-child(2){background:#ffd166}.bar i:nth-child(3){background:var(--em)}
+.bar span{margin-left:8px}
+#out{font:14px/1.7 var(--mono);padding:16px 18px;height:clamp(300px,42vh,400px);overflow-y:auto;white-space:pre-wrap;word-break:break-word;color:#d7deef}
+#out .ok{color:var(--em)}#out .warn{color:var(--or)}#out .dim{color:#7d88a8}#out .hl{color:#fff;font-weight:600}
+.cmd{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 6px 6px 18px;font:15px var(--mono)}
+.cmd label{color:var(--em)}
+.cmd input{flex:1;background:none;border:0;color:var(--ink);font:16px var(--mono);min-height:44px;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.chips button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:13px var(--mono);color:var(--mute);min-height:34px}
+.chips button:hover{color:var(--ink);border-color:var(--em)}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.figs div{background:var(--deep);padding:26px max(2vw,16px)}
+.figs strong{display:block;font-size:clamp(34px,4.6vw,52px);line-height:1;color:var(--em)}
+.figs div:nth-child(2) strong{color:var(--or)}
+.figs span{color:var(--mute)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.traits span{border:1px solid var(--em2);color:var(--em);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.side{display:grid;gap:18px;align-content:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.box h3{margin-bottom:12px}
+.cert{display:grid;gap:10px}
+.cert div{display:flex;gap:12px;align-items:center}
+.cert svg{flex:none;width:28px;height:28px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+.kv span{color:var(--mute)}
+/* supportbook */
+.sb .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.flow{display:grid;gap:10px}
+.flow button{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:64px}
+.flow button b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--bg);color:var(--em);font:600 15px var(--mono)}
+.flow button.on{border-color:var(--em);background:#2c3a60}
+.flow button.on b{background:var(--em);color:var(--bg)}
+.flow small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.nums{display:flex;flex-wrap:wrap;gap:28px;margin:22px 0 8px}
+.nums strong{display:block;font-size:clamp(30px,4vw,42px);line-height:1;color:var(--or)}
+.nums span{color:var(--mute);font-size:15px}
+/* timeline */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+.filters button{border:1.5px solid var(--line);background:none;border-radius:999px;padding:0 16px;min-height:44px;font-weight:600;color:var(--mute)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;font:12px var(--mono);color:var(--mute);margin-bottom:6px}
+.axis div{position:relative;height:18px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center;background:none;border:0;border-radius:10px;padding:6px 8px;text-align:left;width:100%;min-height:44px}
+.row:hover,.row[aria-expanded=true]{background:var(--card)}
+.row .who{font-size:14px;line-height:1.3}
+.row .who b{display:block;font-size:15px}
+.row .who span{color:var(--mute)}
+.track{position:relative;height:14px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%);border-radius:4px}
+.track i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:6px}
+.det{display:none;margin:0 8px 10px;padding:14px 16px;border-left:3px solid var(--em);background:var(--deep);border-radius:0 10px 10px 0}
+.det.open{display:block}
+.det p{margin:0;color:var(--mute)}
+.det small{font:13px var(--mono);color:var(--or)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:18px}
+.sect{display:grid;gap:10px;margin-top:30px}
+.sect div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px}
+.sect em{height:12px;border-radius:99px;display:block}
+.sect b{font:600 14px var(--mono);text-align:right}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.cbox{display:grid;gap:14px}
+.cl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.cl:last-child{border:0;padding:0}
+.cl span{color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;background:var(--deep)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* bug hunt */
+.bug{position:absolute;width:30px;height:30px;padding:0;border:0;background:none;opacity:.5;z-index:3}
+.bug:hover{opacity:1}
+.bug svg{width:100%;height:100%}
+.bug.got{opacity:1;pointer-events:none}
+.rel{position:relative}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);visibility:hidden;background:var(--em);color:var(--bg);font-weight:700;padding:14px 20px;border-radius:14px;z-index:30;max-width:calc(100% - 32px);box-shadow:0 16px 40px rgba(0,0,0,.4);transition:transform .35s}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+@media(max-width:900px){.hero .wrap,.about,.sb .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.links{width:100%;order:3}}
+@media(max-width:600px){.axis,.row{grid-template-columns:minmax(0,1fr)}.axis>div:first-child{display:none}.row{gap:6px}.sect div{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.5em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><i></i>Rense Boonstra</b>
+ <div class="links"><a href="#over">Over mij</a><a href="#supportbook">Supportbook</a><a href="#loopbaan">Loopbaan</a><a href="#contact">Contact</a></div>
+ <button id="hunt" type="button" title="Er zitten 5 bugs verstopt op deze pagina">Bevindingen 0/5</button>
+</div></nav>
+
+<header class="band hero rel"><div class="wrap">
+ <div>
+  <div class="tag">Supportbook <span>|</span> Cerios Solutions</div>
+  <h1>Twintig jaar testen. Nu help ik je het goed te regelen.</h1>
+  <p class="lead" style="margin-top:20px">Ik ben Sales &amp; Accountmanager bij Supportbook. Ik weet hoe complexe testtrajecten in de praktijk lopen, omdat ik ze jaren zelf heb geleid. Van ziekenhuizen tot pensioenfondsen.</p>
+  <div class="cta"><a class="btn p" href="#contact">Neem contact op</a><a class="btn" href="#loopbaan">Bekijk mijn loopbaan</a></div>
+ </div>
+ <div class="term" aria-label="Interactieve terminal">
+  <div class="bar"><i></i><i></i><i></i><span>supportbook ~ profiel</span></div>
+  <div id="out" aria-live="polite"></div>
+  <form class="cmd" id="cmdf"><label for="cmd">$</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="typ help"></form>
+  <div class="chips" id="chips"></div>
+ </div>
+</div></header>
+
+<section class="figs" aria-label="Kerncijfers">
+ <div><strong>20 jaar</strong><span>in het testvak, sinds 2006</span></div>
+ <div><strong id="fOrg">0</strong><span>organisaties als opdrachtgever</span></div>
+ <div><strong>5</strong><span>certificeringen</span></div>
+ <div><strong>3</strong><span>talen: NL, EN, DE</span></div>
+</section>
+
+<section id="over" class="band rel"><div class="wrap about">
+ <div>
+  <h2>Van testvloer naar klanttafel</h2>
+  <p>Mijn loopbaan in het testvak begon in 2006. Sindsdien heb ik testtrajecten uitgevoerd bij banken, verzekeraars, pensioenuitvoerders en zorginstellingen, als (agile) tester, testcoördinator, testlead, testmanager en scrummaster.</p>
+  <p>Sinds mei 2024 werk ik bij Supportbook, en sinds 1 januari 2025 als Sales &amp; Accountmanager. Daardoor stel ik snel de juiste vragen, denk ik écht mee met de klant en zoeken we samen de beste oplossing.</p>
+  <p>Mijn doel: organisaties helpen hun testprocessen te professionaliseren met Supportbook, of het nu gaat om softwarevalidatie, procesverbetering of auditvoorbereiding.</p>
+  <div class="traits"><span>Gedreven</span><span>Flexibel</span><span>Servicegericht</span><span>Nauwkeurig</span><span>Kritisch op kwaliteit</span></div>
+  <p class="note">Ervaren met onder meer HiX, Epic, Microsoft Dynamics 365, datamigraties en TMap.</p>
+ </div>
+ <div class="side">
+  <div class="box"><h3>Certificeringen</h3><div class="cert" id="certs"></div></div>
+  <div class="box"><h3>Opleiding</h3><div class="kv">
+   <span>2003–2006</span><div>Bachelor Communication Systems (ICT), Hogeschool van Arnhem en Nijmegen</div>
+   <span>2001–2003</span><div>Bachelor Business ICT, Saxion Hogescholen</div>
+  </div></div>
+ </div>
+</div></section>
+
+<section id="supportbook" class="band deep sb rel"><div class="wrap">
+ <div>
+  <h2>Supportbook: het hele testproces op één plek</h2>
+  <p>Supportbook is een testmanagementplatform voor progressie- en (automatische) regressietesten met een intuïtieve workflow. Je kunt er ook testresultaten mee delen met andere organisaties die dezelfde software gebruiken.</p>
+  <div class="nums">
+   <div><strong>89</strong><span>organisaties</span></div>
+   <div><strong>12.001</strong><span>gebruikers</span></div>
+   <div><strong>3,47 mln</strong><span>uitgevoerde testen</span></div>
+  </div>
+  <p class="note">Bron: <a href="https://supportbook.nl">supportbook.nl</a>, december 2026. Klanten zijn onder meer Isala, UMC Utrecht, ZNA en de gemeente Rotterdam.</p>
+ </div>
+ <div>
+  <p class="note" style="margin-bottom:10px">Klik een stap aan om te zien wat Supportbook doet.</p>
+  <div class="flow" id="flow"></div>
+ </div>
+</div></section>
+
+<section id="loopbaan" class="band rel"><div class="wrap">
+ <h2>Loopbaan</h2>
+ <p class="lead">Van technische support via testengineer tot testmanager en accountmanager. Filter op sector en klik een rij open voor details.</p>
+ <div class="filters" id="filters"></div>
+ <div class="axis"><div></div><div id="axis"></div></div>
+ <div class="rows" id="rows"></div>
+ <div class="sect" id="sect" aria-label="Opdrachten per sector"></div>
+</div></section>
+
+<section id="contact" class="band deep contact rel"><div class="wrap">
+ <div>
+  <h2>Benieuwd wat Supportbook voor jouw organisatie doet?</h2>
+  <p>Neem gerust contact op. Ik denk graag mee over je testproces, met of zonder tool.</p>
+  <div class="cta"><button class="btn p" id="copy" type="button">Kopieer e-mailadres</button><a class="btn" href="https://www.linkedin.com/in/renseboonstra/">LinkedIn</a></div>
+  <p class="note" id="msg" aria-live="polite" style="margin-top:12px"></p>
+ </div>
+ <div class="box cbox">
+  <div class="cl"><span>E-mail</span><a href="mailto:rense.boonstra@cerios.com" id="mail">rense.boonstra@cerios.com</a></div>
+  <div class="cl"><span>LinkedIn</span><a href="https://www.linkedin.com/in/renseboonstra/">in/renseboonstra</a></div>
+  <div class="cl"><span>Regio</span><strong>Arnhem-Nijmegen</strong></div>
+  <div class="cl"><span>Organisatie</span><strong>Supportbook | Cerios Solutions</strong></div>
+ </div>
+</div></section>
+
+<footer class="band" style="padding-block:26px"><div class="wrap"><span>Rense Boonstra · Sales &amp; Accountmanager</span><span>Supportbook | Cerios Solutions</span></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SEC={zorg:['Zorg','#66e09f'],fin:['Financieel en pensioen','#ffa501'],tel:['Telecom en ISP','#8fb3ff'],oth:['Overig','#c9a7ff']};
+const NOW=2026.95,Y0=2001,Y1=2027;
+const J=[
+ ['Supportbook | Cerios Solutions','Sales & Accountmanager',2024.33,NOW,'oth','Hoogeveen','Adviseert organisaties over testmanagement met Supportbook, gebruikt door 80+ organisaties in Nederland, België en op Curaçao.'],
+ ['Salves','Testconsultant, testcoördinator, testmanager, scrummaster',2010.17,2024.33,'oth','','Werkgever ruim 14 jaar; vanuit Salves ingezet bij de klanten hieronder.'],
+ ['Coöperatie DELA','Agile testconsultant(lead), Dynamics 365',2021.25,2024.33,'fin','Eindhoven','Testconsultant binnen team Relatiebeheer, met de focus op Microsoft Dynamics 365.'],
+ ['Coöperatie DELA','Agile tester en scrummaster, project Olifant',2020.58,2021.0,'fin','Eindhoven','Gebruikersacceptatietesten van nieuwe producten en diensten in het uitvaartdomein, en scrummaster van het implementatieteam.'],
+ ['Coöperatie DELA','Testconsultant datamigratie',2019.83,2021.25,'fin','Eindhoven','Coördineerde het testen van de datamigratie van MS CRM 2013 naar Dynamics 365.'],
+ ['AMPLEXOR International','Testconsultant, testlead, scrummaster',2019.75,2019.92,'oth','','Ingezet als testconsultant, testlead en scrummaster.'],
+ ['Mercedes-Benz CAC Maastricht','Testconsultant',2019.42,2019.58,'oth','Maastricht','Nulmeting van het testproces als basis voor testautomatisering, toolselectie en procesverbetering.'],
+ ['Isala','Testmanager, HiX in beheer',2018.83,2019.42,'zorg','Zwolle','Opzetten en borgen van het HiX-testproces in de beheerorganisatie.'],
+ ['Isala','Testmanager, programma nieuw EPD (HiX)',2017.92,2018.92,'zorg','Zwolle','Verantwoordelijk voor alle functionele testen binnen het EPD-programma.'],
+ ['Canisius Wilhelmina Ziekenhuis','Testcoördinator HiX',2017.67,2017.92,'zorg','Nijmegen','Coördineerde de functionele acceptatietesten van zo’n 40 koppelingen met het nieuwe EPD.'],
+ ['St. Antonius Ziekenhuis','Testcoördinator implementatie Epic',2016.67,2017.75,'zorg','','Testcoördinatie bij de implementatie van een nieuw EPD (Epic).'],
+ ['Franciscus Gasthuis & Vlietland','Testconsultant',2016.58,2016.75,'zorg','Schiedam','Inventarisatie van de testactiviteiten rond de migratie van oude bronsystemen naar HiX.'],
+ ['DLL','Testcoördinator Business Intelligence',2015.5,2016.5,'fin','','Master testplan en testproces voor onder meer een nieuw datawarehouse, data quality, data sourcing en reporting.'],
+ ['Canisius Wilhelmina Ziekenhuis','Testconsultant',2015.5,2015.58,'zorg','Nijmegen','Advies over het testproces (TPI).'],
+ ['NautaDutilh','Testconsultant',2015.42,2015.58,'oth','','Testconsultant.'],
+ ['Radboudumc','Testmanager, programma Beter 2.0',2013.0,2015.25,'zorg','Nijmegen','Testmanager voor onder meer Werkplek 2.0, Datacenter 2.0, EPD 2.0 (Epic), de digitale loonstrook en de uitrol van 400 printers.'],
+ ['Syntrus','Testcoördinatie, verhuizing servicedesk',2012.83,2013.0,'fin','De Meern','Acceptatietest om vast te stellen dat de verhuisde servicedesk in De Meern werkte zoals in Amsterdam.'],
+ ['Syntrus Achmea Pensioenbeheer','Testmanager, GAT SEPA',2012.58,2013.0,'fin','De Meern','Acceptatietest voor de interne en externe incasso- en excassoketen, in een landschap van 100+ systemen.'],
+ ['Syntrus','Testmanager, migratie legacy pensioensystemen',2011.58,2012.67,'fin','De Meern','Coördineerde de acceptatietesten bij de migratie van 13 pensioenfondsen naar MAIA, met een generieke testaanpak.'],
+ ['Syntrus','Testcoördinator, migratie pensioenfonds (agile)',2011.5,2012.0,'fin','De Meern','Functionele en gebruikersacceptatietest onder hoge tijdsdruk, afgesloten met een vrijgaveadvies.'],
+ ['Achmea','Testcoördinator, migratie legacy pensioensysteem',2011.33,2011.58,'fin','De Meern','Functionele en gebruikersacceptatietest voor het uitfaseren van een volledig pensioensysteem.'],
+ ['Syntrus','Testcoördinator, onderhoud',2010.33,2012.0,'fin','De Meern','Gestructureerde test voor elke onderhoudsrelease van pensioensysteem PENSAS.'],
+ ['Sogeti','Testcoördinator',2008.83,2010.42,'oth','Utrecht','Testen van de kernapplicatie van een grote arbodienstverlener, met een team van vijf testers; systeemintegratietest met de migratie van zo’n 30.000 contracten.'],
+ ['Beabo.nl','Eigenaar',2007.5,2010.0,'oth','','Vraag-en-aanbodplatform, samen met zijn broer opgezet.'],
+ ['Achmea','Testanalist, meewerkend voorman',2007.75,2009.0,'fin','Utrecht','Testcoördinator van een datawarehouseproject, met een team van twee testers.'],
+ ['Sogeti','Testengineer',2006.17,2008.25,'oth','','Lijnreleases en een grote migratie testen volgens TMap, plus testautomatisering en TPI.'],
+ ['Wanadoo','Technical support engineer',2005.0,2005.75,'tel','','Technische ondersteuning van klanten en meedenken over een nieuw modem.'],
+ ['Orange Telecom','Overall support engineer',2002.5,2005.0,'tel','','Klantondersteuning volgens het one-call-and-done-principe, later in het gold retention team.'],
+ ['Planet Media Group','Technical support engineer',2001.0,2002.5,'tel','','Technische helpdesk en later technisch aanspreekpunt voor collega’s.']
+];
+const yr=v=>Math.floor(v+.001);
+const pos=v=>((v-Y0)/(Y1-Y0)*100).toFixed(2);
+$('axis').innerHTML=[2001,2006,2011,2016,2021,2026].map(y=>`<span style="left:${pos(y)}%">${y}</span>`).join('');
+let flt='all',open=-1;
+function rows(){
+ $('rows').innerHTML=J.map((j,i)=>{if(flt!=='all'&&j[4]!==flt)return'';const c=SEC[j[4]][1];const per=`${yr(j[2])}–${j[3]>=NOW?'nu':yr(j[3])}`;
+ return `<button class="row" type="button" data-i="${i}" aria-expanded="${open===i}"><span class="who"><b>${j[0]}</b><span>${j[1]}</span></span><span class="track"><i style="left:${pos(j[2])}%;width:${(pos(j[3])-pos(j[2])).toFixed(2)}%;background:${c}"></i></span></button><div class="det${open===i?' open':''}"><small>${per}${j[5]?' · '+j[5]:''}</small><p>${j[6]}</p></div>`}).join('');
+}
+$('filters').innerHTML=`<button type="button" data-f="all" aria-pressed="true">Alles</button>`+Object.entries(SEC).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="false"><i style="background:${v[1]}"></i>${v[0]}</button>`).join('');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;open=-1;for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);rows()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.row');if(!b)return;const i=+b.dataset.i;open=open===i?-1:i;rows();const nb=$('rows').querySelector(`[data-i="${i}"]`);nb&&nb.focus()});
+rows();
+const cnt={};for(const j of J){if(j[0]==='Salves'||j[0].startsWith('Supportbook')||j[0]==='Beabo.nl')continue;cnt[j[4]]=(cnt[j[4]]||0)+1}
+const mx=Math.max(...Object.values(cnt));
+$('sect').innerHTML='<h3 style="margin-bottom:4px">Opdrachten per sector</h3>'+Object.entries(SEC).filter(([k])=>cnt[k]).map(([k,v])=>`<div><span>${v[0]}</span><em style="width:${cnt[k]/mx*100}%;background:${v[1]}"></em><b>${cnt[k]}</b></div>`).join('');
+const orgs=new Set(J.filter(j=>!['Salves','Beabo.nl','Sogeti','Wanadoo','Orange Telecom','Planet Media Group'].includes(j[0])&&!j[0].startsWith('Supportbook')).map(j=>j[0].replace('Syntrus Achmea Pensioenbeheer','Syntrus')));
+const nOrg=orgs.size;$('fOrg').textContent=nOrg;
+
+const C=['TMap NEXT® Test Manager','TMap NEXT® Advanced','Tosca Automation Specialist Level 1','CMAP© Certified Mobile App Professional','PRINCE2® Foundation'];
+const seal='<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#212b46" stroke="#66e09f" stroke-width="2"/><path d="M8.5 14.5l3.5 3.5 7.5-8" stroke="#66e09f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('certs').innerHTML=C.map(c=>`<div>${seal}<span>${c}</span></div>`).join('');
+
+const F=[['Toetsen','Wijzigingen in systemen, releasenotes, infrastructuur en processen gecontroleerd beoordelen.'],['Testen','Progressie- en regressietesten uitvoeren met een intuïtieve workflow, ook geautomatiseerd.'],['Accepteren','Bevindingen vastleggen en onderbouwd besluiten of een release live kan.'],['Delen','Testresultaten delen met andere organisaties die dezelfde software gebruiken.']];
+let fo=0;
+function flow(){$('flow').innerHTML=F.map((f,i)=>`<button type="button" class="${i===fo?'on':''}" data-i="${i}" aria-pressed="${i===fo}"><b>${i<fo?'✓':i+1}</b><span><strong>${f[0]}</strong>${i===fo?`<small>${f[1]}</small>`:''}</span></button>`).join('')}
+$('flow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fo=+b.dataset.i;flow()});
+flow();
+
+// terminal
+const out=$('out');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const RUN=[['dim','$ supportbook run --profiel rense'],['dim','Testset "Rense Boonstra" laden… 8 testgevallen'],['',''],['ok','✓ testervaring ≥ 20 jaar            (sinds 2006)'],['ok','✓ rollen: tester → testmanager      (+ scrummaster)'],['ok',`✓ opdrachtgevers                    ${nOrg} organisaties`],['ok','✓ zorg: HiX en Epic                 Isala, Radboudumc, St. Antonius'],['ok','✓ finance: pensioen en SEPA         Syntrus, Achmea, DLL, DELA'],['ok','✓ gecertificeerd                    TMap NEXT, Tosca, PRINCE2'],['ok','✓ talen                             NL, EN, DE'],['warn','! koffie bij kennismaking           nog niet ingepland'],['',''],['hl','Resultaat: 7 geslaagd, 1 open bevinding'],['hl','Vrijgaveadvies: GO  → typ "contact" om de bevinding op te lossen']];
+const CMDS={
+ help:()=>[['','Beschikbare commando’s:'],['ok','  run       profiel als testrun uitvoeren'],['ok','  rollen    rollen door de jaren heen'],['ok','  certs     certificeringen'],['ok','  sectoren  opdrachten per sector'],['ok','  contact   hoe je mij bereikt'],['ok','  bugs      start de bugjacht'],['ok','  clear     scherm leegmaken']],
+ rollen:()=>[['','Support engineer      2001–2005'],['','Testengineer          2006–2008'],['','Testcoördinator       2008–2016'],['','Testmanager           2011–2019'],['','Agile testconsultant  2019–2024'],['ok','Sales & Accountmanager 2024–nu']],
+ certs:()=>C.map(c=>['ok','✓ '+c]),
+ sectoren:()=>Object.entries(SEC).filter(([k])=>cnt[k]).map(([k,v])=>['',(v[0]+' ').padEnd(24,'.')+' '+'█'.repeat(cnt[k])+' '+cnt[k]]),
+ contact:()=>[['ok','e-mail    rense.boonstra@cerios.com'],['ok','linkedin  linkedin.com/in/renseboonstra'],['','regio     Arnhem-Nijmegen'],['dim','Bevinding "koffie" gaat naar: in behandeling ☕']],
+ bugs:()=>{huntInfo();return[['warn','Er zitten 5 bugs verstopt op deze pagina.'],['','Scroll rond en klik ze aan. Teller staat rechtsboven.']]},
+ whoami:()=>[['','rense — Sales & Accountmanager, Supportbook | Cerios Solutions']],
+ sudo:()=>[['warn','Toegang geweigerd. Probeer het met een testplan.']]
+};
+let timer=null;
+function line(t){const d=document.createElement('div');if(t[0])d.className=t[0];d.innerHTML=esc(t[1])||'&nbsp;';out.appendChild(d);out.scrollTop=out.scrollHeight}
+function play(ls,inst){clearTimeout(timer);if(inst){ls.forEach(line);return}let i=0;const st=()=>{if(i<ls.length){line(ls[i++]);timer=setTimeout(st,i<3?260:170)}};st()}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function exec(c){c=c.trim().toLowerCase();if(!c)return;if(c==='clear'){out.innerHTML='';return}
+ line(['dim','$ '+c]);if(c==='run'){play(RUN.slice(1),reduce);return}
+ const f=CMDS[c];play(f?f():[['warn',`Onbekend commando: ${c}. Typ help.`]],true)}
+$('cmdf').addEventListener('submit',e=>{e.preventDefault();exec($('cmd').value);$('cmd').value=''});
+$('chips').innerHTML=['run','rollen','certs','sectoren','contact','bugs','help'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)exec(b.dataset.c)});
+play(RUN,reduce);
+
+// bug hunt
+const toast=$('toast');let tt;
+function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3800)}
+const bugSvg='<svg viewBox="0 0 30 30"><ellipse cx="15" cy="17" rx="7" ry="9" fill="#ffa501"/><circle cx="15" cy="8" r="4" fill="#ffa501"/><path d="M15 9v17M8 13l-5-3M8 18H2M9 23l-5 3M22 13l5-3M22 18h6M21 23l5 3" stroke="#ffa501" stroke-width="2" stroke-linecap="round"/></svg>';
+const okSvg='<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#66e09f"/><path d="M9 15.5l4 4 8-9" stroke="#212b46" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const spots=[['header.hero','8%','92%'],['#over','84%','6%'],['#supportbook','4%','88%'],['#loopbaan','86%','10%'],['#contact','84%','82%']];
+let found=0;
+spots.forEach((s,i)=>{const host=document.querySelector(s[0]);const b=document.createElement('button');b.type='button';b.className='bug';b.style.left=s[1];b.style.top=s[2];b.setAttribute('aria-label','Verstopte bug '+(i+1));b.innerHTML=bugSvg;
+ b.addEventListener('click',()=>{b.classList.add('got');b.innerHTML=okSvg;found++;$('hunt').textContent=`Bevindingen ${found}/5`;
+  if(found===5){$('hunt').style.color='var(--em)';$('hunt').style.borderColor='var(--em)';say('Alle 5 bevindingen opgelost. Vrijgaveadvies: GO!')}else say(`Bevinding ${found} van 5 gevonden en opgelost.`)});
+ host.appendChild(b)});
+function huntInfo(){say(found===5?'Alle bugs al gevonden. Netjes getest!':`Nog ${5-found} bug${5-found===1?'':'s'} te vinden. Kijk goed in de hoeken.`)}
+$('hunt').addEventListener('click',huntInfo);
+
+$('copy').addEventListener('click',async()=>{const m=$('mail').textContent;try{await navigator.clipboard.writeText(m);$('msg').textContent='E-mailadres gekopieerd.'}catch(e){$('msg').textContent='Kopiëren lukte niet; het adres staat hiernaast.'}});
+}
+</script>
+</body>
+</html>
