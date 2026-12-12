@@ -70,9 +70,20 @@ nav b i{width:10px;height:10px;border-radius:50%;background:var(--em);box-shadow
 .side{display:grid;gap:18px;align-content:start}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .box h3{margin-bottom:12px}
-.cert{display:grid;gap:10px}
-.cert div{display:flex;gap:12px;align-items:center}
-.cert svg{flex:none;width:28px;height:28px}
+.cg{border-top:1px solid var(--line)}
+.cg:first-of-type{border-top:0}
+.cg summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;font-weight:700}
+.cg summary::-webkit-details-marker{display:none}
+.cg summary em{font:600 13px var(--mono);font-style:normal;color:var(--bg);background:var(--em);border-radius:999px;padding:2px 9px}
+.cg summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.cg[open] summary::after{transform:rotate(-135deg)}
+.cg ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.cg li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+.cg li svg{width:22px;height:22px;margin-top:1px}
+.cg li small{display:block;color:var(--mute);font-size:13px}
+.cg li a{font-size:13px}
+.ctools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ctools button{background:none;border:0;color:var(--em);font:600 14px var(--mono);min-height:44px;padding:0}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
 .kv span{color:var(--mute)}
 /* supportbook */
@@ -156,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="figs" aria-label="Kerncijfers">
  <div><strong>20 jaar</strong><span>in het testvak, sinds 2006</span></div>
  <div><strong id="fOrg">0</strong><span>organisaties als opdrachtgever</span></div>
- <div><strong>5</strong><span>certificeringen</span></div>
+ <div><strong id="fCert">0</strong><span>certificeringen</span></div>
  <div><strong>3</strong><span>talen: NL, EN, DE</span></div>
 </section>
 
@@ -170,7 +181,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <p class="note">Ervaren met onder meer HiX, Epic, Microsoft Dynamics 365, datamigraties en TMap.</p>
  </div>
  <div class="side">
-  <div class="box"><h3>Certificeringen</h3><div class="cert" id="certs"></div></div>
+  <div class="box"><div class="ctools"><h3 style="margin:0">Certificeringen</h3><button type="button" id="ctog">Alles open</button></div><div id="certs"></div></div>
   <div class="box"><h3>Opleiding</h3><div class="kv">
    <span>2003–2006</span><div>Bachelor Communication Systems (ICT), Hogeschool van Arnhem en Nijmegen</div>
    <span>2001–2003</span><div>Bachelor Business ICT, Saxion Hogescholen</div>
@@ -276,9 +287,35 @@ $('sect').innerHTML='<h3 style="margin-bottom:4px">Opdrachten per sector</h3>'+O
 const orgs=new Set(J.filter(j=>!['Salves','Beabo.nl','Sogeti','Wanadoo','Orange Telecom','Planet Media Group'].includes(j[0])&&!j[0].startsWith('Supportbook')).map(j=>j[0].replace('Syntrus Achmea Pensioenbeheer','Syntrus')));
 const nOrg=orgs.size;$('fOrg').textContent=nOrg;
 
-const C=['TMap NEXT® Test Manager','TMap NEXT® Advanced','Tosca Automation Specialist Level 1','CMAP© Certified Mobile App Professional','PRINCE2® Foundation'];
+const CG=[
+ ['Testen en kwaliteit',[
+  ['TMAP: High-performance quality engineering','iSQI Group','jul. 2022','https://skillshub.isqi.org/b02a4516-fc82-46ac-866c-9f43290aa6d7?key=81484a8c4b75c90052a8ddcdff89cf80348227f18b7ba1f45093c1da7417ca39'],
+  ['TMap NEXT® Test Manager','EXIN','jul. 2012'],
+  ['TMap NEXT® Advanced','EXIN',''],
+  ['CMAP© Certified Mobile App Professional','iSQI Group','okt. 2015'],
+  ['TMap® Next Foundation','EXIN','nov. 2007']]],
+ ['Testautomatisering en DevOps',[
+  ['Tosca Automation Specialist Level 2','Tricentis','aug. 2020'],
+  ['Tosca Automation Specialist Level 1','Tricentis','aug. 2020'],
+  ['Continuous Integration / Continuous Deployment Foundation (CI/CD)','Salves | we are Cerios','okt. 2019']]],
+ ['Agile en Scrum',[
+  ['Certified SAFe® 5 Agilist','Scaled Agile, Inc.','dec. 2022','https://www.credly.com/badges/3d31a8b6-047e-452b-9908-887c09df9d82/public_url'],
+  ['Professional Scrum Master II (PSM II)','Scrum.org','okt. 2019','https://www.scrum.org/certificates/456376'],
+  ['Professional Scrum Product Owner I (PSPO I)','Scrum.org','jun. 2019','https://www.scrum.org/badges/awards/420827'],
+  ['Professional Scrum Master I (PSM I)','Scrum.org','jun. 2019','https://www.scrum.org/badges/awards/420803'],
+  ['Agile Foundation','Lagant','']]],
+ ['Sales',[
+  ['Expert in Sales','Kenneth Smit','jun. 2023']]],
+ ['Project, requirements en beheer',[
+  ['PRINCE2® Foundation','Agile Consortium',''],
+  ['BiSL Foundation','Sogeti Nederland',''],
+  ['Mastering Requirements Management with Use-Cases','Info Support / IBM','']]]
+];
+const C=CG.flatMap(g=>g[1].map(c=>c[0]));
 const seal='<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#212b46" stroke="#66e09f" stroke-width="2"/><path d="M8.5 14.5l3.5 3.5 7.5-8" stroke="#66e09f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$('certs').innerHTML=C.map(c=>`<div>${seal}<span>${c}</span></div>`).join('');
+$('certs').innerHTML=CG.map((g,i)=>`<details class="cg"${i===0?' open':''}><summary>${g[0]}<em>${g[1].length}</em></summary><ul>${g[1].map(c=>`<li>${seal}<span>${c[0]}<small>${c[1]}${c[2]?' · '+c[2]:''}</small>${c[3]?`<a href="${c[3]}">Verifiëren</a>`:''}</span></li>`).join('')}</ul></details>`).join('');
+$('fCert').textContent=C.length;
+$('ctog').addEventListener('click',()=>{const ds=[...document.querySelectorAll('.cg')];const all=ds.every(d=>d.open);ds.forEach(d=>d.open=!all);$('ctog').textContent=all?'Alles open':'Alles dicht'});
 
 const F=[['Toetsen','Wijzigingen in systemen, releasenotes, infrastructuur en processen gecontroleerd beoordelen.'],['Testen','Progressie- en regressietesten uitvoeren met een intuïtieve workflow, ook geautomatiseerd.'],['Accepteren','Bevindingen vastleggen en onderbouwd besluiten of een release live kan.'],['Delen','Testresultaten delen met andere organisaties die dezelfde software gebruiken.']];
 let fo=0;
@@ -289,11 +326,11 @@ flow();
 // terminal
 const out=$('out');
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const RUN=[['dim','$ supportbook run --profiel rense'],['dim','Testset "Rense Boonstra" laden… 8 testgevallen'],['',''],['ok','✓ testervaring ≥ 20 jaar            (sinds 2006)'],['ok','✓ rollen: tester → testmanager      (+ scrummaster)'],['ok',`✓ opdrachtgevers                    ${nOrg} organisaties`],['ok','✓ zorg: HiX en Epic                 Isala, Radboudumc, St. Antonius'],['ok','✓ finance: pensioen en SEPA         Syntrus, Achmea, DLL, DELA'],['ok','✓ gecertificeerd                    TMap NEXT, Tosca, PRINCE2'],['ok','✓ talen                             NL, EN, DE'],['warn','! koffie bij kennismaking           nog niet ingepland'],['',''],['hl','Resultaat: 7 geslaagd, 1 open bevinding'],['hl','Vrijgaveadvies: GO  → typ "contact" om de bevinding op te lossen']];
+const RUN=[['dim','$ supportbook run --profiel rense'],['dim','Testset "Rense Boonstra" laden… 8 testgevallen'],['',''],['ok','✓ testervaring ≥ 20 jaar            (sinds 2006)'],['ok','✓ rollen: tester → testmanager      (+ scrummaster)'],['ok',`✓ opdrachtgevers                    ${nOrg} organisaties`],['ok','✓ zorg: HiX en Epic                 Isala, Radboudumc, St. Antonius'],['ok','✓ finance: pensioen en SEPA         Syntrus, Achmea, DLL, DELA'],['ok',`✓ gecertificeerd                    ${C.length}× o.a. TMap, Tosca, SAFe, PSM II`],['ok','✓ talen                             NL, EN, DE'],['warn','! koffie bij kennismaking           nog niet ingepland'],['',''],['hl','Resultaat: 7 geslaagd, 1 open bevinding'],['hl','Vrijgaveadvies: GO  → typ "contact" om de bevinding op te lossen']];
 const CMDS={
  help:()=>[['','Beschikbare commando’s:'],['ok','  run       profiel als testrun uitvoeren'],['ok','  rollen    rollen door de jaren heen'],['ok','  certs     certificeringen'],['ok','  sectoren  opdrachten per sector'],['ok','  contact   hoe je mij bereikt'],['ok','  bugs      start de bugjacht'],['ok','  clear     scherm leegmaken']],
  rollen:()=>[['','Support engineer      2001–2005'],['','Testengineer          2006–2008'],['','Testcoördinator       2008–2016'],['','Testmanager           2011–2019'],['','Agile testconsultant  2019–2024'],['ok','Sales & Accountmanager 2024–nu']],
- certs:()=>C.map(c=>['ok','✓ '+c]),
+ certs:()=>CG.flatMap(g=>[['hl',g[0]],...g[1].map(c=>['ok','  ✓ '+c[0]])]),
  sectoren:()=>Object.entries(SEC).filter(([k])=>cnt[k]).map(([k,v])=>['',(v[0]+' ').padEnd(24,'.')+' '+'█'.repeat(cnt[k])+' '+cnt[k]]),
  contact:()=>[['ok','e-mail    rense.boonstra@cerios.com'],['ok','linkedin  linkedin.com/in/renseboonstra'],['','regio     Arnhem-Nijmegen'],['dim','Bevinding "koffie" gaat naar: in behandeling ☕']],
  bugs:()=>{huntInfo();return[['warn','Er zitten 5 bugs verstopt op deze pagina.'],['','Scroll rond en klik ze aan. Teller staat rechtsboven.']]},
@@ -317,7 +354,7 @@ const toast=$('toast');let tt;
 function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3800)}
 const bugSvg='<svg viewBox="0 0 30 30"><ellipse cx="15" cy="17" rx="7" ry="9" fill="#ffa501"/><circle cx="15" cy="8" r="4" fill="#ffa501"/><path d="M15 9v17M8 13l-5-3M8 18H2M9 23l-5 3M22 13l5-3M22 18h6M21 23l5 3" stroke="#ffa501" stroke-width="2" stroke-linecap="round"/></svg>';
 const okSvg='<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#66e09f"/><path d="M9 15.5l4 4 8-9" stroke="#212b46" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const spots=[['header.hero','8%','92%'],['#over','84%','6%'],['#supportbook','4%','88%'],['#loopbaan','86%','10%'],['#contact','84%','82%']];
+const spots=[['header.hero','8%','92%'],['#over','40%','88%'],['#supportbook','4%','88%'],['#loopbaan','86%','10%'],['#contact','84%','82%']];
 let found=0;
 spots.forEach((s,i)=>{const host=document.querySelector(s[0]);const b=document.createElement('button');b.type='button';b.className='bug';b.style.left=s[1];b.style.top=s[2];b.setAttribute('aria-label','Verstopte bug '+(i+1));b.innerHTML=bugSvg;
  b.addEventListener('click',()=>{b.classList.add('got');b.innerHTML=okSvg;found++;$('hunt').textContent=`Bevindingen ${found}/5`;
