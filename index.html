@@ -183,6 +183,18 @@ nav b{font-size:18px;margin-right:auto;display:flex;align-items:center;gap:10px}
 .spanel ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .spanel li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
 .spanel li::before{content:"✓";color:var(--em);font-weight:800}
+.vidbox{margin-top:26px}
+.vidhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.vidtag{font:600 14px var(--mono);color:var(--em);letter-spacing:.04em}
+.vfs{min-height:40px;padding:8px 16px;font-size:14px}
+.vidwrap{position:relative;border-radius:18px;overflow:hidden;background:var(--deep);border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
+.vidwrap video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#171f35}
+.vidwrap:fullscreen{border:0;border-radius:0;display:flex;align-items:center;justify-content:center;background:#000}
+.vidwrap:fullscreen video,.vidwrap:fullscreen .vidembed{width:100%;height:100%;max-height:100vh}
+.vidembed{width:100%;height:calc(min(1120px, 100vw - 48px) * .5625 + 44px)}
+.vidembed a{display:grid;place-items:center;height:100%;color:var(--em);font-weight:700}
+.vidmiss{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:20px;color:var(--mute);background:rgba(23,31,53,.82)}
+.vidwrap.missing .vidmiss{display:grid}
 .snav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .steps6{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;margin-top:26px;position:relative}
 .steps6::before{content:"";position:absolute;left:5%;right:5%;top:25px;height:2px;background:var(--line)}
@@ -437,6 +449,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="band" aria-labelledby="flH"><div class="wrap">
  <span class="kicker" data-t="flK">Van releasenote tot go-live</span>
  <h2 id="flH" data-t="flH">Zo organiseer je je test met Supportbook</h2>
+ <div class="vidbox">
+  <div class="vidhead"><span class="vidtag" data-t="vdK">Bekijk de demo · 94 sec</span><button type="button" class="btn vfs" id="vfs" data-t="vdFs">⤢ Volledig scherm</button></div>
+  <div class="vidwrap" id="vidwrap"><video controls playsinline preload="metadata" poster="video-poster.jpg"><source src="video/supportbook-demo.mp4" type="video/mp4"></video><div class="vidmiss"><p data-t="vdMiss">De video wordt binnenkort toegevoegd.</p></div></div>
+ </div>
  <div class="steps6" id="steps6" role="tablist"></div>
  <div class="spanel" id="spanel" role="tabpanel"></div>
  <div class="cta-band"><div><h3 data-t="ctH">Benieuwd hoe dit er bij jullie uitziet?</h3><p data-t="ctP"></p></div><a class="btn demo" href="mailto:rense.boonstra@cerios.com" data-t="ctB">Plan een demo</a></div>
@@ -520,7 +536,7 @@ const T={
  m3H:['Overheid en bedrijfsleven','Government and business'],m3P:['Ook (semi-)overheid, bedrijven en softwareleveranciers testen hun releases met Supportbook.','Government bodies, businesses and software vendors also test their releases with Supportbook.'],
  n1:['organisaties','organisations'],n2v:['12.001','12,001'],n2:['gebruikers','users'],n3v:['3,47 mln','3.47 million'],n3:['uitgevoerde testen','tests executed'],
  sSrc:['Bron: <a href="https://supportbook.nl">supportbook.nl</a> en de LinkedIn-pagina van Supportbook, december 2026.','Source: <a href="https://supportbook.nl">supportbook.nl</a> and Supportbook’s LinkedIn page, December 2026.'],
- flK:['Van releasenote tot go-live','From release note to go-live'],flH:['Zo organiseer je je test met Supportbook','How Supportbook organises your testing'],
+ flK:['Van releasenote tot go-live','From release note to go-live'],vdK:['Bekijk de demo · 94 sec','Watch the demo · 94 s (in Dutch)'],vdFs:['⤢ Volledig scherm','⤢ Full screen'],vdMiss:['De video wordt binnenkort toegevoegd.','The video will be added soon.'],flH:['Zo organiseer je je test met Supportbook','How Supportbook organises your testing'],
  ctH:['Benieuwd hoe dit er bij jullie uitziet?','Curious what this would look like for you?'],ctP:['Ik laat het je graag zien, met een voorbeeld uit jouw praktijk.','I’d be glad to show you, with an example from your own practice.'],ctB:['Plan een demo','Book a demo'],
  figsL:['Kerncijfers','Key figures'],
  f1:['20 jaar','20 years'],f1s:['in het testvak, sinds 2006','in software testing, since 2006'],f2s:['organisaties als opdrachtgever','client organisations'],f3s:['certificeringen','certifications'],f4s:['talen: NL, EN, DE','languages: Dutch, English, German'],
@@ -761,6 +777,14 @@ $('spanel').addEventListener('click',e=>{const n=e.target.closest('[data-n]');if
  if(e.target.closest('.zoomall')||e.target.closest('.cv')||e.target.closest('.pdfs img')){const im=e.target.closest('.pdfs img')||$('spanel').querySelector('.cv img');lightbox(im)}});
 function lightbox(im){if(!im)return;const d=document.createElement('dialog');d.className='lb';d.innerHTML=`<button type="button" class="x" aria-label="${t('Sluiten','Close')}">×</button><img src="${im.src}" alt="${h(im.alt)}">`;document.body.append(d);d.addEventListener('close',()=>d.remove());d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))d.close()});d.showModal()}
 
+
+// ---------- demo video: full screen
+(function(){const wrap=document.getElementById('vidwrap'),b=document.getElementById('vfs');if(!wrap||!b)return;
+ b.addEventListener('click',()=>{const v=wrap.querySelector('video');
+  try{if(document.fullscreenElement){document.exitFullscreen();return}
+   if(wrap.requestFullscreen){wrap.requestFullscreen().catch(()=>{if(v&&v.webkitEnterFullscreen)v.webkitEnterFullscreen()});if(v)v.play().catch(()=>{});return}
+   if(v&&v.webkitEnterFullscreen){v.webkitEnterFullscreen();v.play().catch(()=>{})}else if(wrap.webkitRequestFullscreen)wrap.webkitRequestFullscreen()}catch(e){}});
+ const v=wrap.querySelector('video');if(v){const src=v.querySelector('source');const miss=()=>wrap.classList.add('missing');if(src)src.addEventListener('error',miss);v.addEventListener('error',miss)}})();
 // ---------- demo mail
 function demoHref(){const subj=t('Demo Supportbook','Supportbook demo');const body=t('Hoi Rense,\n\nIk heb je profielpagina bekeken en ben benieuwd wat Supportbook voor onze organisatie kan betekenen. Kunnen we een demo plannen?\n\nOrganisatie:\nWat we willen testen:\n\nMet vriendelijke groet,\n','Hi Rense,\n\nI saw your profile page and I’m curious what Supportbook could do for our organisation. Could we schedule a demo?\n\nOrganisation:\nWhat we want to test:\n\nKind regards,\n');return 'mailto:rense.boonstra@cerios.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)}
 function demos(){for(const a of document.querySelectorAll('a.demo'))a.href=demoHref()}
